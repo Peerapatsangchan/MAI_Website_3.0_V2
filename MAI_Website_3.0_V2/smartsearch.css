@@ -1,0 +1,121 @@
+
+/* SMART SEARCH OVERLAY & POPUP */
+.search-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(10px);
+  display:none;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:80px;
+  z-index:9999;
+}
+.search-popup{
+  width:640px;
+  max-width:90vw;
+  background:#020617;
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,0.3);
+  box-shadow:0 24px 60px rgba(15,23,42,0.9);
+  padding:18px 20px 20px;
+}
+.search-header{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.search-header input{
+  flex:1;
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,0.7);
+  background:#020617;
+  color:#e5e7eb;
+  font-size:0.9rem;
+}
+.search-header input::placeholder{
+  color:#6b7280;
+}
+.search-header button{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,0.6);
+  background:#0f172a;
+  color:#e5e7eb;
+  cursor:pointer;
+}
+
+/* Suggest list */
+.suggest-box{
+  margin-top:8px;
+  background:#020617;
+  border-radius:12px;
+  border:1px solid rgba(51,65,85,0.9);
+  display:none;
+  max-height:180px;
+  overflow-y:auto;
+}
+.suggest-item{
+  padding:8px 12px;
+  font-size:0.86rem;
+  cursor:pointer;
+}
+.suggest-item:hover{
+  background:#111827;
+}
+
+/* Results */
+.smart-results{
+  margin-top:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.smart-card{
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(51,65,85,0.9);
+  background:#020617;
+}
+.smart-type{
+  font-size:0.75rem;
+  color:#a855f7;
+  margin-bottom:2px;
+}
+.smart-title{
+  font-size:0.95rem;
+  font-weight:600;
+}
+.smart-content{
+  font-size:0.85rem;
+  color:#9ca3af;
+  margin-top:2px;
+}
+.smart-link{
+  margin-top:8px;
+  font-size:0.83rem;
+  color:#38bdf8;
+  cursor:pointer;
+}
+
+/* Navbar search button (icon B) */
+.btn-search{
+  background:rgba(15,23,42,0.85);
+  border-radius:999px;
+  border:1px solid rgba(148,163,184,0.5);
+  padding:6px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+.btn-search:hover{
+  background:rgba(15,23,42,1);
+  box-shadow:0 0 12px rgba(56,189,248,0.45);
+}
+.search-icon{
+  width:20px;
+  height:20px;
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAI – Master of Artificial Intelligence</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="stylesheet" href="smartsearch.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<header>
+  <div class="nav-wrap">
+    <div class="nav-left">
+      <div class="logo">AI</div>
+      <div class="brand">
+        <span>PANYAPIWAT INSTITUTE OF MANAGEMENT</span>
+        <span>MAI – Master of Artificial Intelligence</span>
+      </div>
+    </div>
+    <nav class="nav-center">
+      <a href="index.html" class="nav-link active">หน้าหลัก</a>
+      <a href="about.html" class="nav-link">เกี่ยวกับหลักสูตร</a>
+      <a href="#projects" class="nav-link">ผลงาน/กิจกรรม</a>
+      <a href="#news" class="nav-link">ข่าวสาร</a>
+      <a href="#apply" class="nav-link">สมัครเรียน</a>
+      <a href="#apply" class="nav-link">บุคคลกร</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn-search" onclick="openSmartSearch()">
+        <svg class="search-icon" viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="aiGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <path d="M11 2a9 9 0 016.36 15.36l3.7 3.7-1.41 1.41-3.7-3.7A9 9 0 1111 2zm0 2a7 7 0 100 14 7 7 0 000-14z"
+                fill="none"
+                stroke="url(#aiGradient)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="btn-apply" onclick="location.href='#apply'">สมัครเรียน</button>
+    </div>
+    <div class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">หน้าหลัก</a>
+  <a href="about.html">เกี่ยวกับหลักสูตร</a>
+  <a href="#projects">ผลงาน/กิจกรรม</a>
+  <a href="#news">ข่าวสาร</a>
+  <a href="#apply">สมัครเรียน</a>
+</div>
+
+<!-- HERO VIDEO -->
+<section class="hero">
+  <div class="hero-wrap">
+    <video class="hero-video"
+           src="assets/MAI_Clip2.mp4"
+           autoplay muted loop playsinline></video>
+    <div class="hero-overlay">
+      <div class="hero-kicker">MASTER OF ARTIFICIAL INTELLIGENCE</div>
+      <h1 class="hero-title">สร้างอนาคตด้วยพลังปัญญาประดิษฐ์</h1>
+      <p class="hero-sub">
+        หลักสูตรวิศวกรรมปัญญาประดิษฐ์ MAI เน้นการเรียนรู้เชิงลึกด้าน AI, Machine Learning, Data Science
+        และโครงงานจริงร่วมกับภาคอุตสาหกรรม สำหรับคนทำงานยุคใหม่ที่อยากอัปสกิลอย่างจริงจัง
+      </p>
+      <div class="hero-actions">
+        <button class="btn-solid" onclick="location.href='about.html'">เรียนรู้เพิ่มเติม</button>
+        <button class="btn-outline" onclick="location.href='#apply'">สมัครเรียน</button>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+        <div>เลื่อนดูรายละเอียด</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="section" id="highlights">
+  <h2 class="section-title">จุดเด่นของหลักสูตร MAI</h2>
+  <p class="section-sub">
+    ออกแบบมาเพื่อคนทำงานจริง เน้นทักษะ AI ที่ใช้ได้ทันทีในอุตสาหกรรม ผสานเทคโนโลยีล้ำสมัยกับมุมมองธุรกิจและการลงมือทำจริง
+  </p>
+  <div class="highlight-grid">
+    <div class="highlight-card">
+      <div class="highlight-icon">⚡</div>
+      <div class="highlight-title">หลักสูตรอัปเดตเทรนด์ AI</div>
+      <div class="highlight-text">
+        ครอบคลุม Machine Learning, Deep Learning, Generative AI และ Data Pipeline ที่ใช้ได้จริงในองค์กร
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🤝</div>
+      <div class="highlight-title">เชื่อมโยงภาคอุตสาหกรรม</div>
+      <div class="highlight-text">
+        สอนโดยผู้เชี่ยวชาญจากองค์กรเทคโนโลยีและพันธมิตรอุตสาหกรรมชั้นนำ
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">📁</div>
+      <div class="highlight-title">Project-Based Learning</div>
+      <div class="highlight-text">
+        ทุกคนต้องมีโครงงานจริง สร้าง Portfolio สำหรับสายงาน AI / Data / Tech
+      </div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">🌐</div>
+      <div class="highlight-title">เหมาะสำหรับคนทำงาน</div>
+      <div class="highlight-text">
+        รูปแบบการเรียนเสาร์–อาทิตย์ และ Hybrid Learning ยืดหยุ่นต่อเวลางาน
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section" id="news">
+  <h2 class="section-title">ข่าวสาร & อัปเดตล่าสุด</h2>
+  <p class="section-sub">
+    ติดตามกิจกรรม โครงการ และโอกาสดี ๆ จากหลักสูตรวิศวกรรมปัญญาประดิษฐ์ MAI
+  </p>
+  <div class="news-grid">
+    <div class="news-card">
+      <img src="images/ข่าวสาร1.jpg" class="news-thumb" alt="MET AI Program">
+      <div class="news-body">
+        <div class="news-meta">โครงการหลักสูตร • AI Tracks</div>
+        <div class="news-title">ปริญญาโทวิศวกรรมปัญญาประดิษฐ์ AI ตัวจริง</div>
+        <div class="news-more">SCAN NOW เพื่อดูรายละเอียด</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="images/ข่าวสาร2.jpg" class="news-thumb" alt="Scholarship Promotion">
+      <div class="news-body">
+        <div class="news-meta">โปรโมชั่นทุนการศึกษา</div>
+        <div class="news-title">รับทุนส่วนลดสูงสุด 10,000 บาท สำหรับผู้สมัครรุ่นปัจจุบัน</div>
+        <div class="news-more">สอบถามเพิ่มเติมได้ที่เจ้าหน้าที่หลักสูตร</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="images/ข่าวสาร3.jpg" class="news-thumb" alt="MET Robot">
+      <div class="news-body">
+        <div class="news-meta">แนวคิด & แรงบันดาลใจ</div>
+        <div class="news-title">MET & MAI ผสานหุ่นยนต์และ AI สู่อนาคตดิจิทัล</div>
+        <div class="news-more">อ่านเรื่องราวและผลงานเพิ่มเติม</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA สมัครเรียน -->
+<section class="cta-section" id="apply">
+  <div class="cta-box">
+    <div class="cta-title">พร้อมเริ่มต้นเส้นทางสาย AI กับ MAI แล้วหรือยัง?</div>
+    <div class="cta-sub">
+      สมัครเรียนหลักสูตร MAI วันนี้ เพื่อก้าวสู่อาชีพด้าน AI, Data Science, Cybersecurity และนวัตกรรมเทคโนโลยีแห่งอนาคต
+    </div>
+    <div class="cta-actions">
+      <button class="btn-solid" onclick="location.href='about.html'">ดูรายละเอียดหลักสูตร</button>
+      <button class="btn-ghost">ติดต่อเจ้าหน้าที่หลักสูตร</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 MAI – Master of Artificial Intelligence, Panyapiwat Institute of Management
+</footer>
+
+<!-- Mai-Bot -->
+<button class="chat-toggle" onclick="toggleChat()">💬</button>
+<div class="chatbox" id="chatbox">
+  <header>
+    <span>Mai-Bot Assistant</span>
+    <span onclick="toggleChat()">×</span>
+  </header>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-bot">สวัสดีครับ ผม Mai-Bot ยินดีช่วยตอบคำถามเกี่ยวกับหลักสูตร MAI 👋</div>
+    <div class="chat-bot">คุณสามารถถามเรื่อง "โครงสร้างหลักสูตร" "ค่าใช้จ่าย" หรือ "กำหนดการรับสมัคร" ได้เลยครับ</div>
+  </div>
+  <form onsubmit="sendMessage(event)">
+    <input type="text" id="chatInput" placeholder="พิมพ์คำถามของคุณ..." />
+    <button type="submit">ส่ง</button>
+  </form>
+</div>
+
+<script>
+function toggleMobileMenu(){
+  const m = document.getElementById('mobileMenu');
+  m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+}
+function toggleChat(){
+  const box = document.getElementById('chatbox');
+  box.style.display = (box.style.display === 'flex') ? 'none' : 'flex';
+}
+function sendMessage(e){
+  e.preventDefault();
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const wrap = document.getElementById('chatMessages');
+
+  const user = document.createElement('div');
+  user.className = 'chat-user';
+  user.textContent = text;
+  wrap.appendChild(user);
+
+  const bot = document.createElement('div');
+  bot.className = 'chat-bot';
+
+  if(text.includes('ค่าเทอม')){
+    bot.textContent = 'ค่าใช้จ่ายรวมตลอดหลักสูตร สามารถตรวจสอบเวอร์ชันล่าสุดได้จากฝ่ายทะเบียนหรือเพจหลักของคณะครับ';
+  }else if(text.includes('กำหนดการ')){
+    bot.textContent = 'กำหนดการรับสมัครจะแจ้งบนเว็บไซต์หลักและเพจ Facebook ของคณะอย่างเป็นทางการครับ';
+  }else if(text.includes('โครงสร้าง')){
+    bot.textContent = 'โครงสร้างหลักสูตร MAI ดูแบบละเอียดได้ที่หน้า "เกี่ยวกับหลักสูตร" ซึ่งสรุปหน่วยกิตและกลุ่มวิชาไว้ครบครับ';
+  }else{
+    bot.textContent = 'ขอบคุณสำหรับคำถามครับ หากต้องการข้อมูลเชิงลึก แนะนำติดต่อเจ้าหน้าที่หลักสูตรหรือดูในหน้าเกี่ยวกับหลักสูตรเพิ่มเติมครับ';
+  }
+
+  wrap.appendChild(bot);
+  wrap.scrollTop = wrap.scrollHeight;
+  input.value = '';
+}
+</script>
+
+
+<!-- SMART SEARCH POPUP -->
+<div id="smartSearchOverlay" class="search-overlay">
+  <div class="search-popup">
+    <div class="search-header">
+      <input id="smartSearchInput" type="text" placeholder="ค้นหา วัตถุประสงค์ / ลักษณะเด่น / โครงสร้าง / ข่าวสาร ...">
+      <button onclick="closeSmartSearch()">✖</button>
+    </div>
+    <div id="suggestBox" class="suggest-box"></div>
+    <div id="smartResults" class="smart-results"></div>
+  </div>
+</div>
+
+<script src="smartsearch.js"></script>
+</body>
+</html>

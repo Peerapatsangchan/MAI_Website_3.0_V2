@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>MAI Web 3.0 – Smart Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #9ca3af;
+    }
+
+    .hero-search {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 12px 10px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input-wrap input::placeholder {
+      color: #6b7280;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .search-button {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .search-button:hover {
+      opacity: 0.9;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.8);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .filter-chip.active {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: #f97373;
+      color: #fecaca;
+    }
+
+    .filter-chip:hover {
+      border-color: #f97373;
+    }
+
+    .hint-row {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .hint-row span.keyword {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(55, 65, 81, 0.8);
+      cursor: pointer;
+    }
+
+    /* Results */
+
+    .results {
+      margin-top: 28px;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-course   { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+    .tag-news     { background: rgba(96, 165, 250, 0.15); color: #bfdbfe; }
+    .tag-research { background: rgba(167, 139, 250, 0.18); color: #ddd6fe; }
+    .tag-faculty  { background: rgba(52, 211, 153, 0.18); color: #a7f3d0; }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #f97373;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-ai {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.7);
+      font-size: 0.7rem;
+      color: #fecaca;
+    }
+
+    .no-result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      .hero-search {
+        padding: 14px;
+      }
+      .search-button {
+        padding: 9px 14px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>MAI Web 3.0 – Smart Search</h1>
+      <p>ค้นหาหลักสูตร ข่าว อาจารย์ และงานวิจัยของสาขา MAI ด้วยการค้นหาแบบฉลาด</p>
+    </header>
+
+    <section class="hero-search">
+      <div class="hero-label">ลองพิมพ์คำถาม หรือคำค้น เช่น "เรียน MAI กี่ปี" / "Machine Learning"</div>
+
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="พิมพ์คำค้นหรือคำถามเกี่ยวกับหลักสูตร MAI..."
+          />
+        </div>
+        <button id="searchBtn" class="search-button">ค้นหา</button>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-chip active" data-type="all">ทั้งหมด</button>
+        <button class="filter-chip" data-type="course">หลักสูตร / รายวิชา</button>
+        <button class="filter-chip" data-type="news">ข่าว / กิจกรรม</button>
+        <button class="filter-chip" data-type="research">งานวิจัย / Thesis</button>
+        <button class="filter-chip" data-type="faculty">อาจารย์ / ผู้สอน</button>
+      </div>
+
+      <div class="hint-row">
+        แนะนำคำค้น:
+        <span class="keyword">ค่าใช้จ่าย MAI</span>
+        <span class="keyword">แผนการเรียน</span>
+        <span class="keyword">วิจัยด้าน NLP</span>
+        <span class="keyword">อาจารย์วุฒิการ</span>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="results-header">
+        <span id="resultsCount">พบ 0 รายการ</span>
+        <span>ผลลัพธ์เรียงตามความเกี่ยวข้อง (mock)</span>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+      <div id="noResult" class="no-result" style="display:none;">
+        ไม่พบข้อมูลที่ตรงกับคำค้น ลองเปลี่ยนคำค้น หรือเลือกหมวดหมู่ใหม่
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ข้อมูลตัวอย่าง (จริง ๆ พี่สามารถดึงจากฐานข้อมูล / JSON แยกไฟล์ก็ได้)
+    const items = [
+      {
+        id: 1,
+        type: "course",
+        title: "รายวิชา MAI601 Advanced Artificial Intelligence",
+        meta: "หมวดรายวิชา | 3(3-0-6)",
+        description: "ศึกษาแนวคิดขั้นสูงด้าน AI, Machine Learning, Deep Learning และการประยุกต์ใช้ในธุรกิจยุคดิจิทัล.",
+        tags: ["ai", "machine learning", "deep learning", "advanced", "รายวิชา", "แผนการเรียน"],
+        isAI: true
+      },
+      {
+        id: 2,
+        type: "news",
+        title: "ประกาศรับสมัครนักศึกษาใหม่ หลักสูตรปริญญาโท MAI",
+        meta: "ข่าวประชาสัมพันธ์ | เปิดรับสมัครภาคการศึกษา 1/2569",
+        description: "เปิดรับสมัครผู้สนใจด้านปัญญาประดิษฐ์และข้อมูลขนาดใหญ่ พร้อมทุนสนับสนุนงานวิจัยสำหรับผู้มีผลงานเด่น.",
+        tags: ["ข่าว", "รับสมัคร", "ค่าใช้จ่าย", "กำหนดการ", "ทุนการศึกษา"],
+        isAI: false
+      },
+      {
+        id: 3,
+        type: "research",
+        title: "งานวิจัยด้าน Natural Language Processing for Thai Legal Documents",
+        meta: "Thesis | Advisor: ผศ.ดร. วุฒิการ หงส์เวียงจันทร์",
+        description: "พัฒนาระบบวิเคราะห์เอกสารกฎหมายภาษาไทยโดยใช้ Deep Learning และ Transformer-based Models.",
+        tags: ["research", "nlp", "thesis", "deep learning", "transformer"],
+        isAI: true
+      },
+      {
+        id: 4,
+        type: "faculty",
+        title: "ผศ.ดร. วุฒิการ หงส์เวียงจันทร์",
+        meta: "อาจารย์ประจำหลักสูตร MAI | ความเชี่ยวชาญ: AI, NLP, Machine Learning",
+        description: "ดูแลงานวิจัยด้านปัญญาประดิษฐ์และภาษาธรรมชาติ รวมถึงเป็นอาจารย์ที่ปรึกษาโครงงานวิทยานิพนธ์.",
+        tags: ["อาจารย์", "wuttikarn", "advisor", "nlp", "machine learning"],
+        isAI: true
+      },
+      {
+        id: 5,
+        type: "course",
+        title: "แผนการเรียนหลักสูตรปริญญาโท MAI (2 ปี)",
+        meta: "โครงสร้างหลักสูตร | 36 หน่วยกิต",
+        description: "เรียน 4 ภาคการศึกษา ครอบคลุมพื้นฐาน AI, Data Science, Big Data, Project และ Thesis.",
+        tags: ["แผนการเรียน", "ระยะเวลาเรียน", "ค่าใช้จ่าย", "โครงสร้างหลักสูตร"],
+        isAI: false
+      },
+      {
+        id: 6,
+        type: "news",
+        title: "กิจกรรม AI Hackathon สำหรับนักศึกษา MAI",
+        meta: "ข่าวกิจกรรม | จัดที่ PIM Innovation Center",
+        description: "แข่งขันพัฒนาระบบ AI แก้ปัญหาจริงภายใน 24 ชั่วโมง พร้อม Mentor จากภาคอุตสาหกรรม.",
+        tags: ["กิจกรรม", "hackathon", "แข่งขัน", "นักศึกษา"],
+        isAI: true
+      }
+    ];
+
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+    const resultsGrid = document.getElementById("resultsGrid");
+    const resultsCount = document.getElementById("resultsCount");
+    const noResult = document.getElementById("noResult");
+    const filterChips = document.querySelectorAll(".filter-chip");
+    const hintKeywords = document.querySelectorAll(".keyword");
+
+    let activeType = "all";
+
+    // ฟังก์ชันค้นหาแบบง่าย (keyword + filter)
+    function search() {
+      const q = searchInput.value.trim().toLowerCase();
+      let filtered = items.filter(item => {
+        // filter ตามประเภท
+        if (activeType !== "all" && item.type !== activeType) return false;
+
+        if (!q) return true;
+
+        // รวม fields ต่าง ๆ มาค้น
+        const text = (
+          item.title +
+          " " +
+          item.meta +
+          " " +
+          item.description +
+          " " +
+          (item.tags || []).join(" ")
+        ).toLowerCase();
+
+        // การค้นหาแบบง่าย ๆ (contains)
+        return text.includes(q);
+      });
+
+      renderResults(filtered);
+    }
+
+    // แสดงผลลัพธ์
+    function renderResults(list) {
+      resultsGrid.innerHTML = "";
+      if (!list.length) {
+        noResult.style.display = "block";
+        resultsCount.textContent = "พบ 0 รายการ";
+        return;
+      }
+
+      noResult.style.display = "none";
+      resultsCount.textContent = `พบ ${list.length} รายการ`;
+
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const tagSpan = document.createElement("span");
+        tagSpan.classList.add("card-tag");
+        if (item.type === "course")   tagSpan.classList.add("tag-course");
+        if (item.type === "news")     tagSpan.classList.add("tag-news");
+        if (item.type === "research") tagSpan.classList.add("tag-research");
+        if (item.type === "faculty")  tagSpan.classList.add("tag-faculty");
+
+        let tagLabel = "";
+        if (item.type === "course")   tagLabel = "COURSE";
+        if (item.type === "news")     tagLabel = "NEWS";
+        if (item.type === "research") tagLabel = "RESEARCH";
+        if (item.type === "faculty")  tagLabel = "FACULTY";
+        tagSpan.textContent = tagLabel;
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = item.title;
+
+        const meta = document.createElement("div");
+        meta.className = "card-meta";
+        meta.textContent = item.meta;
+
+        const desc = document.createElement("p");
+        desc.className = "card-desc";
+        desc.textContent = item.description;
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const left = document.createElement("span");
+        left.textContent = "ดูรายละเอียดเพิ่มเติม";
+
+        footer.appendChild(left);
+
+        if (item.isAI) {
+          const badge = document.createElement("span");
+          badge.className = "badge-ai";
+          badge.textContent = "AI-FOCUSED";
+          footer.appendChild(badge);
+        }
+
+        card.appendChild(tagSpan);
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(desc);
+        card.appendChild(footer);
+
+        resultsGrid.appendChild(card);
+      });
+    }
+
+    // เปลี่ยน filter
+    filterChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeType = chip.dataset.type;
+        search();
+      });
+    });
+
+    // keyword แนะนำ – คลิกแล้วเติมเข้า search box
+    hintKeywords.forEach(k => {
+      k.addEventListener("click", () => {
+        searchInput.value = k.textContent;
+        search();
+      });
+    });
+
+    // event search
+    searchBtn.addEventListener("click", search);
+    searchInput.addEventListener("input", () => {
+      // ค้นหาแบบ real-time ระหว่างพิมพ์
+      search();
+    });
+    searchInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") search();
+    });
+
+    // initial render
+    renderResults(items);
+  </script>
+
+<!-- SMART SEARCH POPUP -->
+<div id="smartSearchOverlay" class="search-overlay">
+  <div class="search-popup">
+    <div class="search-header">
+      <input id="smartSearchInput" type="text" placeholder="ค้นหา วัตถุประสงค์ / ลักษณะเด่น / บุคลากร / หลักสูตร ...">
+      <button onclick="closeSmartSearch()">✖</button>
+    </div>
+    <div id="suggestBox" class="suggest-box"></div>
+    <div id="smartResults" class="smart-results"></div>
+  </div>
+</div>
+
+<script>
+function openSmartSearch(){document.getElementById("smartSearchOverlay").style.display="flex";}
+function closeSmartSearch(){document.getElementById("smartSearchOverlay").style.display="none";}
+
+const data=[
+ {type:"วัตถุประสงค์",title:"วัตถุประสงค์ของหลักสูตร MAI",content:"พัฒนาบัณฑิตด้าน AI และ ML",keywords:["วัตถุประสงค์","objective"],link:"about.html#objectives"},
+ {type:"ลักษณะเด่น",title:"ลักษณะเด่นของหลักสูตร",content:"เรียนผ่านโปรเจคจริง",keywords:["ลักษณะเด่น","highlight"],link:"index.html#highlights"},
+ {type:"3 Pillars",title:"3 หลักสำคัญของหลักสูตร",content:"AI Core / Data / Industry Project",keywords:["pillars","สามเสาหลัก"],link:"about.html#pillars"},
+ {type:"บุคลากร",title:"รศ.ดร.พิสษฎ์ ชาญเกียรติก้อง",content:"ผู้เชี่ยวชาญด้าน AI และ Robotics",keywords:["อาจารย์","faculty","robotics"],link:"faculty.html"},
+ {type:"รายวิชา",title:"MAI601 Advanced AI",content:"พื้นฐานลึกด้าน AI และ Deep Learning",keywords:["รายวิชา","mai601"],link:"search.html#MAI601"},
+];
+
+const input=document.getElementById("smartSearchInput");
+const suggestBox=document.getElementById("suggestBox");
+const results=document.getElementById("smartResults");
+
+input?.addEventListener("input",function(){
+ let q=input.value.toLowerCase().trim();
+ if(!q){suggestBox.style.display="none";results.innerHTML="";return;}
+ const suggestions=data.filter(d=>d.title.toLowerCase().includes(q) || d.keywords.some(k=>k.includes(q))).slice(0,6);
+ suggestBox.innerHTML=suggestions.map(s=>`<div class="suggest-item" onclick="smartSearch('${s.title}')">${s.title}</div>`).join("");
+ suggestBox.style.display=suggestions.length?"block":"none";
+ smartSearch(q);
+});
+
+function smartSearch(q){
+ const f=data.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())||d.content.toLowerCase().includes(q.toLowerCase())||d.keywords.some(k=>k.includes(q.toLowerCase())));
+ results.innerHTML=f.map(d=>`<div class="smart-card"><div class="smart-type">${d.type}</div><div class="smart-title">${d.title}</div><div class="smart-content">${d.content}</div><div class="smart-link" onclick="location.href='${d.link}'">ดูเพิ่มเติม →</div></div>`).join("");
+}
+</script>
+</body>
+</html>

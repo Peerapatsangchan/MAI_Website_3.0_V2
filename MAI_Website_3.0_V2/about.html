@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เกี่ยวกับหลักสูตร MAI – Master of Artificial Intelligence</title>
+
+  <!-- ฟอนต์ & ไอคอน -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    :root {
+      --primary: #6a11cb;
+      --secondary: #2575fc;
+      --accent: #f857a6;
+      --bg-dark: #070712;
+      --bg-soft: #111325;
+      --card-bg: rgba(255,255,255,0.03);
+      --border-soft: rgba(255,255,255,0.08);
+      --text-main: #ffffff;
+      --text-sub: #b8b8d1;
+      --grad-main: linear-gradient(135deg, #6a11cb, #2575fc);
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Montserrat","Sarabun",system-ui,-apple-system,sans-serif;
+      background: radial-gradient(circle at top, #1b1b3a 0, #050510 55%, #020208 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== NAVBAR (เหมือนเว็บหลัก แต่เป็น multi-page) ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5,5,18,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--grad-main);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(106,17,203,.6);
+    }
+    .nav-logo span {
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .nav-title-small {
+      font-size: .75rem;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .nav-title-main {
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+      font-size: .9rem;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--text-sub);
+      font-weight: 500;
+      padding-bottom: 4px;
+      transition: color .25s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--grad-main);
+      transition: width .25s ease;
+    }
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a.active {
+      color: #fff;
+    }
+    .nav-cta {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--grad-main);
+      font-size: .9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(37,117,252,0.5);
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(37,117,252,0.7);
+    }
+
+    @media (max-width: 880px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        flex: 1 1 100%;
+      }
+      .nav-cta { margin-left: auto; }
+    }
+
+    /* ===== LAYOUT BASE ===== */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    section {
+      margin-bottom: 72px;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .section-title h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: var(--grad-main);
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    .section-title p {
+      color: var(--text-sub);
+      font-size: .95rem;
+    }
+
+    /* ===== ABOUT / PHILOSOPHY ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.15fr) minmax(0,1.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #3e1b91, #070712);
+      box-shadow: var(--shadow-soft);
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .9;
+      transition: transform .7s ease, opacity .4s ease;
+    }
+    .about-image::after {
+      content: "MAI";
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      background: rgba(0,0,0,.55);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .about-image:hover img {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    .about-text {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(7,7,18,0.9));
+      border-radius: 24px;
+      padding: 24px 26px 26px;
+      border: 1px solid rgba(255,255,255,0.11);
+      box-shadow: var(--shadow-soft);
+    }
+    .tagline {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .about-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .about-sub {
+      font-size: .9rem;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+    .about-quote {
+      position: relative;
+      background: rgba(5,5,18,.9);
+      border-radius: 18px;
+      padding: 16px 18px 18px 40px;
+      font-size: .9rem;
+      color: #f4f0ff;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,.15);
+    }
+    .about-quote::before {
+      content: "“";
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      font-size: 2rem;
+      color: var(--accent);
+      opacity: .9;
+    }
+    .about-quote span {
+      display: block;
+      margin-top: 4px;
+      font-size: .8rem;
+      color: var(--text-sub);
+    }
+    .about-meta {
+      font-size: .85rem;
+      color: var(--text-sub);
+    }
+    .about-label {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .about-btn {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--grad-main);
+      font-size: .9rem;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(37,117,252,.55);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .about-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(37,117,252,.75);
+    }
+
+    /* ===== OBJECTIVES CARDS ===== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 14px 30px rgba(0,0,0,.55);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(108,99,255,.9);
+      box-shadow: 0 20px 45px rgba(14,165,233,.45);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #7b61ff, #1e1b4b);
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-th {
+      font-size: .9rem;
+      color: var(--text-sub);
+    }
+    .card-en {
+      margin-top: 6px;
+      font-size: .8rem;
+      color: #8ba8ff;
+    }
+
+    /* ===== HIGHLIGHTS ===== */
+    .highlight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .highlight-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: radial-gradient(circle at left, rgba(111,66,193,.6), rgba(12,10,36,.9));
+      border-radius: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 16px 35px rgba(0,0,0,.6);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .highlight-row:hover {
+      transform: translateX(6px);
+      box-shadow: 0 20px 45px rgba(56,189,248,.5);
+    }
+    .highlight-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(15,23,42,.9);
+      display: grid;
+      place-items: center;
+      color: #facc15;
+      flex-shrink: 0;
+    }
+    .highlight-text h3 {
+      font-size: .95rem;
+      margin-bottom: 4px;
+    }
+    .highlight-text p {
+      font-size: .86rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-wrapper {
+      position: relative;
+      padding: 12px 0 6px;
+    }
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 999px;
+      background: var(--grad-main);
+      transform: translateX(-50%);
+      opacity: .9;
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 40px 26px;
+      position: relative;
+      z-index: 1;
+    }
+    .timeline-card {
+      max-width: 380px;
+      padding: 16px 18px 18px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 16px 36px rgba(0,0,0,.6);
+      font-size: .86rem;
+    }
+    .timeline-card h4 {
+      font-size: .85rem;
+      color: #a5b4fc;
+      margin-bottom: 4px;
+    }
+    .timeline-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .timeline-card p {
+      color: var(--text-sub);
+    }
+    .timeline-card.left {
+      justify-self: flex-end;
+      text-align: right;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #0b1120;
+      border: 2px solid #a855f7;
+      box-shadow: 0 0 16px rgba(168,85,247,.9);
+    }
+    .dot-1 { top: 6px; }
+    .dot-2 { top: 50%; transform: translate(-50%,-50%); }
+    .dot-3 { bottom: 6px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid rgba(148,163,184,.25);
+      padding: 26px 20px 32px;
+      background: radial-gradient(circle at top, #101827, #020617);
+      color: var(--text-sub);
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image { order: -1; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .timeline-line { left: 6px; }
+      .timeline-grid {
+        grid-template-columns: 1fr;
+        padding-left: 26px;
+      }
+      .timeline-card,
+      .timeline-card.left {
+        justify-self: flex-start;
+        text-align: left;
+      }
+      .timeline-dot,
+      .dot-2 {
+        left: 6px;
+        transform: none;
+      }
+    }
+      /* Smart Search button reuse */
+    .btn-search{background:rgba(15,23,42,0.85);border-radius:999px;border:1px solid rgba(148,163,184,0.5);padding:6px 10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.25s ease;}
+    .btn-search:hover{background:rgba(15,23,42,1);box-shadow:0 0 12px rgba(56,189,248,0.45);}
+    .search-icon{width:20px;height:20px;}
+  </style>
+  <link rel="stylesheet" href="smartsearch.css">
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-left">
+        <div class="nav-logo"><span>AI</span></div>
+        <div class="nav-title">
+          <span class="nav-title-small">PANYAPIWAT INSTITUTE OF MANAGEMENT</span>
+          <span class="nav-title-main">MAI – Master of Artificial Intelligence</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="index.html">หน้าหลัก</a>
+        <a href="about.html" class="active">เกี่ยวกับหลักสูตร</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="#highlights">จุดเด่นหลักสูตร</a>
+        <a href="#curriculum">โครงสร้างหลักสูตร</a>
+        <a href="index.html#apply" class="nav-cta">สมัครเรียน</a>
+            <button class="btn-search" onclick="openSmartSearch()">
+        <svg class="search-icon" viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="aiGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <path d="M11 2a9 9 0 016.36 15.36l3.7 3.7-1.41 1.41-3.7-3.7A9 9 0 1111 2zm0 2a7 7 0 100 14 7 7 0 000-14z"
+                fill="none"
+                stroke="url(#aiGradient)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ABOUT / ปรัชญา -->
+    <section id="about">
+      <div class="section-title" style="margin-bottom:28px;">
+        <h2>เกี่ยวกับหลักสูตร MAI</h2>
+        <p>สร้างอนาคตด้วยพลังปัญญาประดิษฐ์ สำหรับคนทำงานยุคดิจิทัล</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="images/หลัก1.jpg" alt="MAI Program" />
+        </div>
+
+        <div class="about-text">
+          <div class="tagline">ABOUT MAI PROGRAM</div>
+          <div class="about-heading">สร้างอนาคตด้วยพลังปัญญาประดิษฐ์ (MAI)</div>
+          <p class="about-sub">
+            หลักสูตร MAI มุ่งเน้น AI, Data และเทคโนโลยีดิจิทัลเชิงลึก ผสานมุมมองธุรกิจ
+            และนวัตกรรมสำหรับคนทำงานยุคใหม่ ที่ต้องการอัปสกิลและรีสกิล
+            เพื่อก้าวสู่บทบาทผู้เชี่ยวชาญด้าน AI และสื่อดิจิทัลอย่างแท้จริง
+          </p>
+
+          <div class="about-quote">
+            ปรัชญาของหลักสูตร: มุ่งสร้างนักสร้างสรรค์สื่อยุคใหม่ที่มีความสามารถในการคิดวิเคราะห์
+            และออกแบบสื่ออย่างสร้างสรรค์ โดยบูรณาการความรู้ด้านเทคโนโลยี ศิลปะ และธุรกิจ
+            เพื่อรองรับอุตสาหกรรมดิจิทัลและเศรษฐกิจสร้างสรรค์
+            <span>“Creative · Technology · Business-Driven Media Innovation”</span>
+          </div>
+
+          <p class="about-meta">
+            <span class="about-label">ระยะเวลาเรียน:</span> 2 ปี (4 ภาคการศึกษา)  ·  
+            <span class="about-label">ระบบการเรียน:</span> เสาร์–อาทิตย์ / Hybrid Learning  ·  
+            <span class="about-label">หน่วยกิตรวม:</span> ประมาณ 36 หน่วยกิต
+          </p>
+
+          <a href="#objectives" class="about-btn">
+            ดูวัตถุประสงค์ของหลักสูตร
+            <i class="fa-solid fa-arrow-down-long"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section id="objectives">
+      <div class="section-title">
+        <h2>Program Objectives</h2>
+        <p>วัตถุประสงค์ของหลักสูตร – หลังจบแล้วผู้เรียนจะเติบโตเป็นใคร</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <div class="card-title">ผู้เชี่ยวชาญด้านการผลิตสื่อดิจิทัล</div>
+          <p class="card-th">
+            พัฒนานักผลิตสื่อที่สามารถใช้เครื่องมือดิจิทัลได้อย่างมีประสิทธิภาพ
+            เข้าใจ Workflow การผลิตสื่อยุคใหม่ ตั้งแต่การวางแผน ออกแบบ ไปจนถึงการเผยแพร่
+          </p>
+          <p class="card-en">
+            Develop digital media producers who master modern tools and end-to-end media workflows.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <div class="card-title">นักสร้างสรรค์ที่ตอบโจทย์สังคมและธุรกิจ</div>
+          <p class="card-th">
+            ส่งเสริมความคิดสร้างสรรค์และการผลิตสื่อที่ตอบโจทย์เชิงสังคมและธุรกิจ
+            สามารถออกแบบสื่อให้สื่อสารได้ตรงกลุ่มเป้าหมายและสร้างคุณค่าเชิงกลยุทธ์
+          </p>
+          <p class="card-en">
+            Foster creative minds who design impactful content for both social impact and business value.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="card-title">ผู้นำทางความคิดด้านสื่อ & เทคโนโลยี</div>
+          <p class="card-th">
+            สร้างผู้นำทางความคิดด้านสื่อที่มีความรู้เท่าทันเทคโนโลยี เข้าใจ AI, Data และแพลตฟอร์มดิจิทัล
+            สามารถวิเคราะห์แนวโน้มและชี้นำทิศทางการสื่อสารขององค์กรได้
+          </p>
+          <p class="card-en">
+            Shape thought leaders in media who are tech-savvy and data-driven.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon"><i class="fa-solid fa-rocket"></i></div>
+          <div class="card-title">นักวิจัย & ผู้ประกอบการด้านสื่อในอนาคต</div>
+          <p class="card-th">
+            เตรียมความพร้อมให้ผู้เรียนสามารถต่อยอดเป็นนักวิจัย นักพัฒนานวัตกรรม
+            หรือผู้ประกอบการด้านสื่อและคอนเทนต์ในอุตสาหกรรมดิจิทัล
+          </p>
+          <p class="card-en">
+            Prepare graduates to become researchers, innovators, or media entrepreneurs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section id="highlights">
+      <div class="section-title">
+        <h2>Program Highlights</h2>
+        <p>ลักษณะเด่นของหลักสูตร ที่ทำให้ MAI แตกต่าง</p>
+      </div>
+
+      <div class="highlight-list">
+        <div class="highlight-row">
+          <div class="highlight-icon"><i class="fa-solid fa-user-tie"></i></div>
+          <div class="highlight-text">
+            <h3>เรียนกับผู้เชี่ยวชาญจากอุตสาหกรรมจริง</h3>
+            <p>
+              เรียนรู้กับผู้เชี่ยวชาญตัวจริงจากภาคอุตสาหกรรม สตูดิโอผลิตสื่อ และสายงาน AI
+              เนื้อหาอัปเดตตามเทรนด์และเคสจริงในองค์กร
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-row">
+          <div class="highlight-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <div class="highlight-text">
+            <h3>เน้น Project-Based Learning</h3>
+            <p>
+              ทุกเทอมมีโครงงานจริง สร้าง Portfolio สำหรับการทำงานและวิจัย
+              ให้ผู้เรียนได้ลงมือทำจริงทั้งเดี่ยวและทีม
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-row">
+          <div class="highlight-icon"><i class="fa-solid fa-vr-cardboard"></i></div>
+          <div class="highlight-text">
+            <h3>เข้าถึงอุปกรณ์และสตูดิโอสมัยใหม่</h3>
+            <p>
+              เข้าถึงอุปกรณ์ทันสมัย เช่น Motion Capture, AR/VR Lab, Green Screen Studio
+              และระบบตัดต่อระดับมืออาชีพ รองรับการทดลองไอเดียใหม่ ๆ
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-row">
+          <div class="highlight-icon"><i class="fa-solid fa-award"></i></div>
+          <div class="highlight-text">
+            <h3>ผลงานจริง & คณาจารย์สายวิจัย</h3>
+            <p>
+              มีโอกาสสร้างผลงานจริงและนำเสนอบนเวทีระดับประเทศ/นานาชาติ
+              พร้อมคณาจารย์ที่มีผลงานวิจัยและตีพิมพ์ในวารสารวิชาการชั้นนำทั้งในและต่างประเทศ
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM / STRUCTURE -->
+    <a id="structure"></a>
+    <section id="curriculum">
+      <div class="section-title">
+        <h2>Curriculum Journey</h2>
+        <p>โครงสร้างหลักสูตร MAI – 2 ปี แบ่งเป็น 4 ภาคการศึกษา</p>
+      </div>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="timeline-dot dot-1"></div>
+        <div class="timeline-dot dot-2"></div>
+        <div class="timeline-dot dot-3"></div>
+
+        <div class="timeline-grid">
+          <div class="timeline-card left">
+            <h4>Year 1 · Semester 1–2</h4>
+            <h3>พื้นฐาน AI, Data & Media Tech</h3>
+            <p>
+              ปูพื้นฐานแนวคิดปัญญาประดิษฐ์ เทคโนโลยีข้อมูล และเครื่องมือดิจิทัลสำหรับการผลิตสื่อ
+              รวมถึงทักษะการคิดเชิงวิเคราะห์และการออกแบบประสบการณ์ผู้ใช้
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <h4>Year 2 · Semester 3</h4>
+            <h3>การออกแบบสื่อ & การเล่าเรื่องดิจิทัล</h3>
+            <p>
+              ลงลึกด้านการออกแบบสื่อมัลติมีเดีย การเล่าเรื่องดิจิทัล (Digital Storytelling)
+              และการใช้ AI เพื่อช่วยสร้างสรรค์คอนเทนต์ที่ดึงดูดและมีความหมาย
+            </p>
+          </div>
+
+          <div class="timeline-card left">
+            <h4>Year 2 · Semester 4</h4>
+            <h3>ธุรกิจสื่อ & วิจัย / โครงงานสร้างสรรค์</h3>
+            <p>
+              เรียนรู้การจัดการธุรกิจสื่อ กลยุทธ์คอนเทนต์ และการสร้างโมเดลรายได้
+              พร้อมทำวิจัยหรือโครงงานสร้างสรรค์ (Creative Project)
+              ที่เชื่อมโยงกับอุตสาหกรรมจริงเป็นผลงานจบ
+            </p>
+          </div>
+
+          <div class="timeline-card">
+            <h4>ตลอดหลักสูตร</h4>
+            <h3>Hybrid & Weekend Class</h3>
+            <p>
+              รูปแบบการเรียนแบบ Hybrid (Onsite + Online) ในวันเสาร์–อาทิตย์
+              ออกแบบมาเพื่อคนทำงาน ให้สามารถอัปสกิลด้าน AI และสื่อดิจิทัลไปพร้อมกับการทำงานได้จริง
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    © 2026 MAI – Master of Artificial Intelligence, Panyapiwat Institute of Management
+  </footer>
+
+
+<!-- SMART SEARCH POPUP -->
+<div id="smartSearchOverlay" class="search-overlay">
+  <div class="search-popup">
+    <div class="search-header">
+      <input id="smartSearchInput" type="text" placeholder="ค้นหา วัตถุประสงค์ / ลักษณะเด่น / โครงสร้าง / ข่าวสาร ...">
+      <button onclick="closeSmartSearch()">✖</button>
+    </div>
+    <div id="suggestBox" class="suggest-box"></div>
+    <div id="smartResults" class="smart-results"></div>
+  </div>
+</div>
+
+<script src="smartsearch.js"></script>
+</body>
+</html>
